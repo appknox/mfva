@@ -47,7 +47,7 @@ jobs:
       - name: Install Appknox CLI
         run: |
           mkdir -p "$GITHUB_WORKSPACE/bin"
-          curl -L https://github.com/appknox/appknox-go/releases/download/latest/appknox-Linux-x86_64 \
+          curl -fL https://github.com/appknox/appknox-go/releases/latest/download/appknox-Linux-x86_64 \
             -o "$GITHUB_WORKSPACE/bin/appknox"
           chmod +x "$GITHUB_WORKSPACE/bin/appknox"
       - name: Upload app and run Appknox cicheck
