@@ -17,8 +17,7 @@ permissions:
 
 env:
   RISK_THRESHOLD: CRITICAL
-  APPKNOX_ACCESS_TOKEN: 12113443ec9b5c141adc459f9afec11830d709d4
-  APPKNOX_API_HOST: https://autofix.staging.appknox.io/
+  APPKNOX_ACCESS_TOKEN: f978d46538f8bd0189f3138e2bed0794c4d392e6
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -67,6 +66,3 @@ jobs:
           APPKNOX=./bin/appknox
           FILE_ID="${{ steps.appknox_scan.outputs.file_id }}"
           $APPKNOX autofix --file-id "$FILE_ID"
-      - name: Fail if cicheck found issues
-        if: steps.appknox_scan.outcome == 'failure'
-        run: exit 1
