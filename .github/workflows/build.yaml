@@ -17,7 +17,7 @@ permissions:
 
 env:
   RISK_THRESHOLD: CRITICAL
-  APPKNOX_ACCESS_TOKEN: f978d46538f8bd0189f3138e2bed0794c4d392e6
+  APPKNOX_ACCESS_TOKEN: 46b73ac3a05c4caadeb73ed2e993c2913f52ec8c
 jobs:
   build:
     runs-on: ubuntu-latest
