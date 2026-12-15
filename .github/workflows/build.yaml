@@ -17,8 +17,8 @@ permissions:
 
 env:
   RISK_THRESHOLD: CRITICAL
-  APPKNOX_ACCESS_TOKEN: e1fb4c8b53cb5c9f4bf77d52e11acb9ab53d45fd
-  APPKNOX_API_HOST: https://sherlockprivacy.qa.do.appknox.io/
+  APPKNOX_ACCESS_TOKEN: 12113443ec9b5c141adc459f9afec11830d709d4
+  APPKNOX_API_HOST: https://autofix.staging.appknox.io/
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,21 +44,12 @@ jobs:
         with:
           name: mfva.aab
           path: app/build/outputs/bundle/debug/app.aab
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.24"
-      - name: Checkout appknox-go
-        uses: actions/checkout@v4
-        with:
-          repository: appknox/appknox-go
-          ref: feature/knoxfixer
-          path: appknox-go
-      - name: Build appknox CLI
-        working-directory: appknox-go
+      - name: Install Appknox CLI
         run: |
           mkdir -p "$GITHUB_WORKSPACE/bin"
-          go build -o "$GITHUB_WORKSPACE/bin/appknox" .
+          curl -L https://github.com/appknox/appknox-go/releases/download/latest/appknox-Linux-x86_64 \
+            -o "$GITHUB_WORKSPACE/bin/appknox"
+          chmod +x "$GITHUB_WORKSPACE/bin/appknox"
       - name: Upload app and run Appknox cicheck
         id: appknox_scan
         continue-on-error: true
