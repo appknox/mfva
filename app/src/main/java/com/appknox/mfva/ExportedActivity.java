@@ -23,7 +23,7 @@ public class ExportedActivity extends AppCompatActivity {
         RedisCacheClient.connect();
 
         try {
-            Cipher.getInstance("DES/ECB/ZeroBytePadding", "BC");
+            Cipher.getInstance("AES/GCM/NoPadding", "BC");
         } catch (NoSuchAlgorithmException|NoSuchProviderException|NoSuchPaddingException e) {
             // pass
         }
