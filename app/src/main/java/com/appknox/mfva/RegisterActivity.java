@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends SecureBaseActivity {
 
     EditText USER_NAME,USER_PASS;
     String user_name,user_pass;
